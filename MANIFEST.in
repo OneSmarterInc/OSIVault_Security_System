@@ -1,0 +1,6 @@
+include README.md
+include LICENSE
+recursive-include osivault/auth/templates *
+recursive-include osivault/auth/components *
+recursive-include osivault *.html *.jsx *.ps1
+recursive-include osivault/*/migrations *.py
