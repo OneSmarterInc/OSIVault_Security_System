@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue.svg)](https://python.org)
 [![Django Framework](https://img.shields.io/badge/django-4.2%20LTS%20%7C%205.0%20%7C%206.0-green.svg)](https://djangoproject.com)
-[![Test Suite Status](https://img.shields.io/badge/test%20suite-465%20passed%20%7C%20100%25-brightgreen.svg)]()
+[![Test Suite Status](https://img.shields.io/badge/test%20suite-472%20passed%20%7C%20100%25-brightgreen.svg)]()
 [![Compliance Standards](https://img.shields.io/badge/compliance-HIPAA%20%7C%20NIST%20SP%20800--63B%20%7C%20SOC2-informational.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -22,6 +22,7 @@
    - [Module 5: osivault.tokens](#osivault-integration-guide--module-5-osivaulttokens)
    - [Module 6: osivault.sign](#osivault-integration-guide--module-6-osivaultsign)
    - [Module 7: osivault.watch](#osivault-integration-guide--module-7-osivaultwatch)
+   - [Module 8: osivault.pqc](#osivault-integration-guide--module-8-osivaultpqc)
 6. [Complete Project Integration Checklist](#6-complete-project-integration-checklist)
 7. [Automated Test Suite & Verification](#7-automated-test-suite--verification)
 8. [License & Engineering Governance](#8-license--engineering-governance)
@@ -56,6 +57,7 @@ OSIVault enforces strict security constraints derived from federal and internati
 | **Cryptographic Agility & Delegation** | SOC2 Type II Trust Services | Asymmetric RS256/Ed25519 token issuance with RFC 7517/8037 JWKS distribution | `osivault.tokens` |
 | **Non-Repudiation Document Signing** | ESIGN Act / eIDAS Standards | Self-describing `OSV1-SIG` signature envelopes with allowlist-first enforcement | `osivault.sign` |
 | **Continuous Compliance Assessment** | NIST CSF / ISO 27001 | Machine-readable cryptographic inventory and baseline drift detection | `osivault.watch` |
+| **Post-Quantum & Hybrid Readiness** | NIST FIPS 205 / Mosca's Rule | Stateless SLH-DSA, Hybrid Ed25519+SLH-DSA (`OSV2-PQC$`), `OSV2-KEM$` & lattice-free policies | `osivault.pqc` |
 
 ### Core Design Rules
 1. **Decoupled Architecture**: Modules are strictly decoupled. Applications requiring only field encryption or JWT verification can consume individual modules without loading database models or foreign dependencies.
@@ -76,7 +78,8 @@ osivault/
 ├── sftp/       # At-rest encrypted SFTP client & hardware-gated terminal viewer
 ├── tokens/     # Asymmetric JWT engine & RFC 7517 / RFC 8037 JWKS endpoints
 ├── sign/       # Self-describing digital signature envelopes & allowlist engine
-└── watch/      # Automated security baseline & compliance inventory reporter
+├── watch/      # Automated security baseline & compliance inventory reporter
+└── pqc/        # Post-quantum SLH-DSA, Hybrid Ed25519+SLH-DSA, KEM & policy gates
 ```
 
 ---
@@ -102,9 +105,9 @@ pip install "osivault[postgres] @ git+https://github.com/OneSmarterInc/OSIVault_
 
 ## 5. Complete Module-by-Module Integration Guides (`OSIVault_Complete_Integration_Guide.docx`)
 
-> Enterprise Security Architecture & Cryptographic Core Suite (All 7 Modules)
+> Enterprise Security Architecture & Cryptographic Core Suite (All 8 Modules)
 Verified End-to-End Integration Reference | Python >= 3.12 | Django >= 4.2
-> This master handbook consolidates the complete step-by-step integration guides for all seven OSIVault modules. Click any module entry in the Table of Contents below to jump directly to its section. Each module begins on a new page.
+> This master handbook consolidates the complete step-by-step integration guides for all eight OSIVault modules. Click any module entry in the Table of Contents below to jump directly to its section. Each module begins on a new page.
 > 1.  Module 1: osivault.fields — Field-Level Encryption & Blind-Index Search
 > 2.  Module 2: osivault.audit — Tamper-Evident Merkle Hash-Chain Audit Ledger
 > 3.  Module 3: osivault.auth — FIDO2/WebAuthn, TOTP, Email OTP & Recovery Codes
@@ -112,6 +115,7 @@ Verified End-to-End Integration Reference | Python >= 3.12 | Django >= 4.2
 > 5.  Module 5: osivault.tokens — Asymmetric RS256/Ed25519 JWT & JWKS
 > 6.  Module 6: osivault.sign — Self-Describing Signature Envelopes
 > 7.  Module 7: osivault.watch — Runtime Crypto Inventory & Compliance Report
+> 8.  Module 8: osivault.pqc — Post-Quantum & Hybrid Cryptography (SLH-DSA, Hybrid, KEM)
 
 > Full printable Word document: [`Integration_Guides/OSIVault_Complete_Integration_Guide.docx`](Integration_Guides/OSIVault_Complete_Integration_Guide.docx)
 
@@ -134,7 +138,7 @@ osivault.fields provides transparent, database-agnostic field-level encryption a
 Install OSIVault directly from GitHub into your project virtual environment:
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 Optional: If you use AWS KMS via AWSKMSProvider, install boto3 as well:
@@ -277,13 +281,13 @@ osivault.audit creates an append-only, cryptographically chained audit ledger ba
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 If using PostgreSQL in production:
 
 ```bash
-pip install "osivault[postgres] @ git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "osivault[postgres] @ git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py & Signing Keys
@@ -437,7 +441,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py
@@ -534,7 +538,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py & Environment
@@ -634,7 +638,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation & Key Configuration
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 Generate a persistent Ed25519 or RSA private key PEM and configure it in .env / settings.py:
@@ -704,7 +708,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 #### 3. Step 2 — Sign & Verify Payloads
@@ -765,7 +769,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
+pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
 ```
 
 #### 3. Step 2 — Run Compliance Check in Django Healthcheck / CI
@@ -793,6 +797,62 @@ python -c "import osivault.watch as w, sys; r = w.report(); print(r['summary']);
 | :--- | :--- | :--- |
 | summary == 'NON-COMPLIANT' in production | One or more required OSIVAULT_* keys missing when ENVIRONMENT=production. | Configure OSIVAULT_FIELD_KEY, OSIVAULT_AUDIT_CURRENT_KEY, OSIVAULT_TOKEN_PRIVATE_KEY, and OSIVAULT_SFTP_KEY. |
 | psycopg2 warning in report()['warnings'] | psycopg2 / psycopg2-binary not installed in environment. | Install osivault[postgres] if deploying on PostgreSQL. |
+
+---
+
+### OSIVault Integration Guide — Module 8: osivault.pqc
+
+Post-Quantum & Hybrid Cryptography (Stateless SLH-DSA, Hybrid Ed25519+SLH-DSA, KEM & Policies)
+Package Version: osivault | Python >= 3.12
+
+#### 1. Module Overview & Post-Anthropic Lattice-Free Defense
+
+- Stateless Hash-Based Signatures (SLH-DSA-SHA2-128f / SLH-DSA-SHAKE-128f): Built-in pure-Python implementation (zero C dependencies, zero lattice math — immune to both Shor's algorithm and structured-lattice breakthroughs).
+- Hybrid Dual Signatures (HYBRID-ED25519-SLH-DSA): Wraps Ed25519 + SLH-DSA inside OSV2-PQC$ self-describing envelopes; BOTH signatures must pass verification.
+- Declarative Crypto-Agility Policies (PQCPolicy): Enforce POLICY_POST_ANTHROPIC_STRICT (lattice_free_only=True, require_hybrid=True) before key resolution.
+- Key Encapsulation + AES-256-GCM (OSV2-KEM$): seal() / unseal() with HKDF-SHA-256 + context AAD binding.
+- Optional liboqs Backend: Automatically enables ML-DSA-65, ML-KEM-768, HQC-128, and hybrids when liboqs-python is installed; fails closed otherwise.
+#### 2. Step 1 — Hybrid Signing & Verification (Zero External Deps)
+
+```python
+from osivault.pqc import (
+    generate_signing_keypair,
+    sign,
+    verify,
+    POLICY_POST_ANTHROPIC_STRICT,
+)
+
+sk, pk = generate_signing_keypair("HYBRID-ED25519-SLH-DSA")
+
+envelope = sign(
+    payload=b"Wire Transfer #9001 Approved",
+    private_key=sk,
+    alg="HYBRID-ED25519-SLH-DSA",
+    key_id="treasury-hyb-v1",
+    policy=POLICY_POST_ANTHROPIC_STRICT,
+)
+
+verified = verify(envelope, public_key=pk, policy=POLICY_POST_ANTHROPIC_STRICT)
+print(verified.sig_alg, verified.payload)
+```
+
+#### 3. Step 2 — KEM Seal / Unseal (Encrypted Payload Transfer)
+
+```python
+from osivault.pqc import generate_kem_keypair, seal, unseal
+
+sk_kem, pk_kem = generate_kem_keypair("X25519-AES-256-GCM")
+sealed = seal("Sensitive ePHI", recipient_public_key=pk_kem, context="tenant:clinic-1")
+plaintext = unseal(sealed, recipient_private_key=sk_kem, context="tenant:clinic-1")
+```
+
+#### 4. Troubleshooting Checklist
+
+
+| Error | Root Cause | Resolution |
+| :--- | :--- | :--- |
+| PQCAlgorithmError: uses structured lattices | ML-DSA/ML-KEM blocked by PQCPolicy(lattice_free_only=True). | Use HYBRID-ED25519-SLH-DSA, SLH-DSA-*, or HQC-128. |
+| PQCBackendUnavailableError: requires optional 'liboqs-python' | ML-DSA-65, ML-KEM-768, or HQC-128 requested without oqs installed. | Install liboqs-python or use built-in SLH-DSA / HYBRID-ED25519-SLH-DSA. |
 
 ---
 
@@ -862,7 +922,8 @@ pytest -v
 | **SFTP Auto-Encrypt Watcher** | `tests/test_sftp_watcher.py` | **66** | Auto-Encrypt Watcher, Idempotency, Lock Detection, Registry CRUD, Integration | Passed |
 | **Fields** | `tests/test_fields.py` | **41** | AES-256-GCM at rest, HMAC-SHA-256 blind indexing, Key providers, DRF JSONField, Fail-closed guards | Passed |
 | **Watch & Compliance** | `tests/test_watch.py` | **16** | Baseline verification, Runtime inventory, HIPAA/SOC2 compliance checks | Passed |
-| **Total** | | **466** | **Full Conformance Suite Execution** | **465 Passed, 1 Skipped (PG-only)** |
+| **Post-Quantum & Hybrid** | `tests/test_pqc.py` | **7** | Stateless SLH-DSA, Hybrid Ed25519+SLH-DSA, KEM, Policy Gates | Passed |
+| **Total** | | **473** | **Full Conformance Suite Execution** | **472 Passed, 1 Skipped (PG-only)** |
 
 ---
 
