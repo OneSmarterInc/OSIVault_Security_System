@@ -91,9 +91,9 @@ osivault/
 
 ### Universal Installation Command
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 # Or with PostgreSQL driver included:
-pip install "osivault[postgres] @ git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "osivault[postgres] @ git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 *Runtime Dependencies:* `django>=4.2`, `cryptography>=42.0.0`, `webauthn>=2.1.0`, `paramiko>=3.4.0`, `pyotp>=2.9.0`, `qrcode>=7.4.2`, `pillow>=10.0.0`.
@@ -134,7 +134,7 @@ osivault.fields provides transparent, database-agnostic field-level encryption a
 Install OSIVault directly from GitHub into your project virtual environment:
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 Optional: If you use AWS KMS via AWSKMSProvider, install boto3 as well:
@@ -277,13 +277,13 @@ osivault.audit creates an append-only, cryptographically chained audit ledger ba
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 If using PostgreSQL in production:
 
 ```bash
-pip install "osivault[postgres] @ git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "osivault[postgres] @ git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py & Signing Keys
@@ -437,7 +437,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py
@@ -534,7 +534,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 #### 3. Step 2 — Configure Django settings.py & Environment
@@ -634,7 +634,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation & Key Configuration
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 Generate a persistent Ed25519 or RSA private key PEM and configure it in .env / settings.py:
@@ -704,7 +704,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 #### 3. Step 2 — Sign & Verify Payloads
@@ -765,7 +765,7 @@ Package Version: osivault v0.1.0 | Python >= 3.12 | Django >= 4.2
 #### 2. Step 1 — Installation
 
 ```bash
-pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
 ```
 
 #### 3. Step 2 — Run Compliance Check in Django Healthcheck / CI
@@ -802,7 +802,7 @@ To integrate OSIVault into any Django or Django REST Framework project, execute 
 
 - [ ] **1. Install Package**:
   ```bash
-  pip install "git+https://github.com/yashtayade3105/OSIVault_Company_Security_System.git"
+  pip install "git+https://github.com/OneSmarterInc/OSIVault_Security_System.git"
   ```
 - [ ] **2. Register Required Apps in `settings.py`**:
   ```python
@@ -870,7 +870,7 @@ pytest -v
 
 OSIVault is distributed under the enterprise-friendly **MIT License**.
 
-- **Repository**: [https://github.com/yashtayade3105/OSIVault_Company_Security_System](https://github.com/yashtayade3105/OSIVault_Company_Security_System)
+- **Repository**: [https://github.com/OneSmarterInc/OSIVault_Security_System](https://github.com/OneSmarterInc/OSIVault_Security_System)
 - **Author**: Yash Tayade & OSIVault Security Engineering
 - **Engineering Inquiries**: `tayadeyash2005@gmail.com`
 - **Security Disclosures**: Please report sensitive vulnerabilities directly to the maintainers via secure email before public disclosure.
