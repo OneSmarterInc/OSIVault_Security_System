@@ -1,0 +1,42 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build & Distribution
+build/
+dist/
+*.egg-info/
+
+# Databases & Test Artifacts
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.db-wal
+*.db-shm
+osivault_test.sqlite3
+
+# Environment
+.env
+.venv
+.venv/
+env/
+venv/
+
+# Node & Temp
+node_modules/
+scratch/
+
+# Test Subprojects & Demo Apps (Kept Locally Only)
+AUTH_MODULE_TESTING/
+SFTP_Tunnel_Module/
+Testing_Projects/
+Final_OSIVault_Testing/
+desktop_admin/
+website/
+OSIVAULT_WEBSITE_ADVANCED/
